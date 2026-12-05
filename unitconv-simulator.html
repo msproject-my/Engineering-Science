@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit Conversion Simulator (Railroad Track Method) - Engineering Toolkit</title>
+  
+  <!-- Meta tag perlindungan framing / clickjacking asas -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="robots" content="noarchive, noindex">
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:title" content="Unit Conversion Simulator (Railroad Track Method)" />
+  <meta property="og:description" content="Precision SI Prefixes and Unit Conversion Simulator for Engineering by MOHDSAIFULPAHRUDIN." />
+  <meta property="og:type" content="website" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ========================================================= */
+    /* CIRI KESELAMATAN CSS: SEKAT SELEKSI TEKS & DRAG IMEJ      */
+    /* ========================================================= */
+    * {
+      box-sizing: border-box;
+      /* Menghalang teks disorot untuk disalin */
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* Membenarkan pengguna menaip dan memilih teks dalam kotak input */
+    input, select {
+      -webkit-user-select: auto !important;
+      -moz-user-select: auto !important;
+      -ms-user-select: auto !important;
+      user-select: auto !important;
+    }
+
+    /* Menghalang imej daripada ditarik keluar (drag and drop) */
+    img:not(.allow-interaction) {
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: none;
+    }
+
+    /* Soft Vintage Infographic Color Palette */
+    :root {
+      --bg-pastel: #FFF8E7; /* Soft Pastel Cream */
+      --card-white: #FFFFFF;
+      --cyan-pastel: #0284C7;
+      --teal-pastel: #0D9488;
+      --coral-pastel: #E11D48;
+      --orange-pastel: #F97316;
+      --text-dark: #1E293B;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-pastel);
+      color: var(--text-dark);
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Blank Input Styling */
+    .blank-input {
+      background: #FFFFFF;
+      border: 2px dashed #38BDF8;
+      color: #0284C7;
+      text-align: center;
+      transition: all 0.2s ease-in-out;
+    }
+    .blank-input:focus {
+      outline: none;
+      border-color: #E11D48;
+      background: #FFF1F2;
+      box-shadow: 0 0 10px rgba(225, 29, 72, 0.25);
+      color: #E11D48;
+    }
+    .blank-input::placeholder {
+      color: #94A3B8;
+      font-style: italic;
+    }
+
+    /* Visual Track Lines */
+    .track-container {
+      background: #FFFDF5;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .fraction-line {
+      height: 3px;
+      background: linear-gradient(90deg, #38BDF8, #F97316, #E11D48);
+      border-radius: 2px;
+    }
+    .track-rail-vertical {
+      width: 3px;
+      background: #38BDF8;
+      opacity: 0.6;
+    }
+
+    /* Unit Cancellation Strikethrough */
+    .unit-cancel {
+      position: relative;
+      display: inline-block;
+      color: #94A3B8;
+    }
+    .unit-cancel::after {
+      content: '';
+      position: absolute;
+      left: -10%;
+      top: 50%;
+      width: 120%;
+      height: 3px;
+      background-color: #E11D48;
+      transform: rotate(-14deg);
+      border-radius: 2px;
+    }
+
+    /* Lencana Keselamatan */
+    .badge-secure {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #E2E8F0;
+      color: #475569;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    /* Toast Amaran Keselamatan */
+    .toast-warning {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(30, 41, 59, 0.96);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 99999;
+    }
+    .toast-warning.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    .toast-warning svg {
+      width: 18px;
+      height: 18px;
+      fill: #f59e0b;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;" ondragstart="return false;" onselectstart="return false;" class="min-h-screen p-2 md:p-3 flex flex-col justify-between">
+
+  <!-- Top Bar: Lencana Keselamatan & Profil Pengguna -->
+  <div class="w-full max-w-5xl mx-auto flex justify-end items-center mb-1.5 px-1 gap-1.5">
+    <div id="userProfileBadge" class="hidden items-center gap-1.5 bg-[#0284C7]/10 border border-[#0284C7]/30 text-[#0284C7] text-[10px] font-bold px-2 py-0.5 rounded-full">
+      <span>👤</span>
+      <span id="userProfileName">User</span>
+      <span class="text-[9px] text-[#475569] font-medium">(<span id="userProfileRole">Student</span>)</span>
+      <!-- Butang Logout -->
+      <button type="button" onclick="handleUserLogout(true)" title="Log out from session"
+        class="ml-1 px-1.5 py-0.5 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white text-[9px] font-extrabold transition cursor-pointer flex items-center gap-0.5">
+        <span>Logout</span> ✕
+      </button>
+    </div>
+    <div class="badge-secure">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+      </svg>
+      Protected Tool
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="w-full max-w-5xl text-center mx-auto my-0.5">
+    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0284C7]/10 border border-[#0284C7]/30 text-[#0284C7] text-[10px] font-black uppercase tracking-wider shadow-sm">
+      <span>🚂 SI Prefixes & Compound Unit Conversion</span>
+    </div>
+    <h1 class="text-xl md:text-2xl font-black text-[#0284C7] tracking-tight uppercase drop-shadow-sm leading-tight">
+      Unit Conversion Simulator
+    </h1>
+    <p class="text-[#1E293B]/70 text-[11px] font-bold">
+      Convert SI Prefixes (k, M, G, m, c) and powers of units step-by-step using whole numbers!
+    </p>
+  </header>
+
+  <!-- Main App Board -->
+  <main class="w-full max-w-5xl mx-auto flex-1 bg-white border-2 border-[#38BDF8]/30 rounded-2xl p-2 md:p-3 shadow-xl flex flex-col justify-between gap-2 overflow-hidden">
+
+    <!-- ROW 1: QUESTION (FILL-IN-THE-BLANKS) -->
+    <section class="bg-[#FFF8E7] border-2 border-[#F97316]/30 rounded-xl p-2 md:p-3 relative overflow-hidden shadow-sm flex-1 flex flex-col justify-between">
+      <div class="absolute top-0 left-0 bg-[#0284C7] text-white font-extrabold text-[10px] px-2.5 py-0.5 rounded-br-lg uppercase tracking-wider">
+        1. Question (Fill-in-the-Blanks)
+      </div>
+
+      <div class="mt-2.5 flex-1 flex flex-col justify-center">
+        <!-- Question Formula Inputs -->
+        <div class="flex flex-wrap items-center justify-center gap-1.5 md:gap-2.5 w-full text-sm md:text-base font-bold">
+          <span class="text-[#0284C7] font-black text-base md:text-lg mr-0.5 uppercase">Question :</span>
+
+          <!-- Input Value (Ruangan diperbesarkan untuk kemudahan menaip) -->
+          <div class="flex flex-col items-center">
+            <input type="number" id="inputNum" placeholder="20" value="20" step="any"
+              class="blank-input w-28 sm:w-36 md:w-44 py-1.5 px-2.5 rounded-xl font-black text-lg md:text-2xl mono shadow-md border-2"
+              title="Enter question value">
+            <span class="text-[10px] text-[#0284C7] mt-0.5 font-bold uppercase tracking-wider">[ Value / Number ]</span>
+          </div>
+
+          <!-- Top Unit (Original) -->
+          <div class="flex flex-col items-center">
+            <div class="flex items-start">
+              <input type="text" id="inputUnitTop" placeholder="N" value="N"
+                class="blank-input w-12 md:w-16 py-1 px-1.5 rounded-lg font-bold text-sm md:text-base shadow-sm"
+                title="Enter numerator unit">
+              <!-- Top Power -->
+              <div class="flex flex-col ml-0.5">
+                <input type="text" id="inputPowerTop" placeholder="1" value="1"
+                  class="blank-input w-7 md:w-8 py-0.5 px-0.5 rounded text-[10px] font-bold text-[#E11D48] border-[#E11D48]/40"
+                  title="Unit power">
+                <span class="text-[7px] text-[#E11D48] font-bold">power</span>
+              </div>
+            </div>
+            <span class="text-[9px] text-[#1E293B]/70 mt-0.5 font-semibold">[ Original Unit ]</span>
+          </div>
+
+          <!-- Divider Slash -->
+          <span class="text-[#F97316] font-light text-xl self-center px-0.5">/</span>
+
+          <!-- Bottom Unit (Original - Optional) -->
+          <div class="flex flex-col items-center">
+            <div class="flex items-start">
+              <input type="text" id="inputUnitBot" placeholder="m" value="m"
+                class="blank-input w-12 md:w-16 py-1 px-1.5 rounded-lg font-bold text-sm md:text-base text-[#F97316] border-[#F97316]/40 shadow-sm"
+                title="Optional denominator unit">
+              <div class="flex flex-col ml-0.5">
+                <input type="text" id="inputPowerBot" placeholder="2" value="2"
+                  class="blank-input w-7 md:w-8 py-0.5 px-0.5 rounded text-[10px] font-bold text-[#F97316] border-[#F97316]/40"
+                  title="Denominator unit power">
+                <span class="text-[7px] text-[#F97316] font-bold">power</span>
+              </div>
+            </div>
+            <span class="text-[9px] text-[#1E293B]/70 mt-0.5 font-semibold">[ Bottom Unit ]</span>
+          </div>
+
+          <!-- Conversion Arrow -->
+          <div class="flex items-center mx-1 text-[#E11D48] animate-pulse text-xl md:text-2xl font-black">
+            ➔
+          </div>
+
+          <!-- Target Top Unit -->
+          <div class="flex flex-col items-center">
+            <div class="flex items-start">
+              <input type="text" id="targetUnitTop" placeholder="kN" value="kN"
+                class="blank-input w-12 md:w-16 py-1 px-1.5 rounded-lg font-bold text-sm md:text-base text-[#0D9488] border-[#0D9488]/40 shadow-sm"
+                title="Enter target unit">
+              <!-- Target Power -->
+              <div class="flex flex-col ml-0.5">
+                <input type="text" id="targetPowerTop" placeholder="1" value="1"
+                  class="blank-input w-7 md:w-8 py-0.5 px-0.5 rounded text-[10px] font-bold text-[#0D9488] border-[#0D9488]/40"
+                  title="Target unit power">
+                <span class="text-[7px] text-[#0D9488] font-bold">power</span>
+              </div>
+            </div>
+            <span class="text-[9px] text-[#1E293B]/70 mt-0.5 font-semibold">[ Target Top ]</span>
+          </div>
+
+          <span class="text-[#0D9488] font-light text-xl self-center px-0.5">/</span>
+
+          <!-- Target Bottom Unit (Optional) -->
+          <div class="flex flex-col items-center">
+            <div class="flex items-start">
+              <input type="text" id="targetUnitBot" placeholder="m" value="m"
+                class="blank-input w-12 md:w-16 py-1 px-1.5 rounded-lg font-bold text-sm md:text-base text-[#0D9488] border-[#0D9488]/40 shadow-sm"
+                title="Optional target bottom unit">
+              <div class="flex flex-col ml-0.5">
+                <input type="text" id="targetPowerBot" placeholder="2" value="2"
+                  class="blank-input w-7 md:w-8 py-0.5 px-0.5 rounded text-[10px] font-bold text-[#0D9488] border-[#0D9488]/40"
+                  title="Target bottom power">
+                <span class="text-[7px] text-[#0D9488] font-bold">power</span>
+              </div>
+            </div>
+            <span class="text-[9px] text-[#1E293B]/70 mt-0.5 font-semibold">[ Target Bottom ]</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Control Bar -->
+      <div class="mt-1 flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-[#F97316]/20">
+        <!-- Preset Example Buttons -->
+        <div class="flex flex-wrap items-center gap-1">
+          <span class="text-[10px] text-[#1E293B]/70 font-bold uppercase">Sample Problems:</span>
+          <button type="button" onclick="loadExample('20', 'N', '1', 'm', '2', 'kN', '1', 'm', '2')" 
+            class="text-[10px] px-2 py-0.5 rounded bg-[#0284C7] text-white font-bold hover:bg-[#0369A1] shadow-sm transition">
+            20 N/m² ➔ kN/m²
+          </button>
+          <button type="button" onclick="loadExample('98', 'kN', '1', 'm', '2', 'N', '1', 'cm', '2')" 
+            class="text-[10px] px-2 py-0.5 rounded bg-white border border-[#0284C7] text-[#0284C7] font-bold hover:bg-[#FFF8E7] transition">
+            98 kN/m² ➔ N/cm²
+          </button>
+          <button type="button" onclick="loadExample('500', 'm', '1', 's', '2', 'km', '1', 'h', '2')" 
+            class="text-[10px] px-2 py-0.5 rounded bg-white border border-[#0284C7] text-[#0284C7] font-bold hover:bg-[#FFF8E7] transition">
+            500 m/s² ➔ km/h²
+          </button>
+          <button type="button" onclick="loadExample('2', 'km', '1', '', '', 'mm', '1', '', '')" 
+            class="text-[10px] px-2 py-0.5 rounded bg-white border border-[#0284C7] text-[#0284C7] font-bold hover:bg-[#FFF8E7] transition">
+            2 km ➔ mm
+          </button>
+          <button type="button" onclick="loadExample('100', 'um', '1', '', '', 'm', '1', '', '')" 
+            class="text-[10px] px-2 py-0.5 rounded bg-white border border-[#0284C7] text-[#0284C7] font-bold hover:bg-[#FFF8E7] transition">
+            100 μm ➔ m
+          </button>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-1.5 ml-auto">
+          <button type="button" onclick="openManualImage()" class="px-2.5 py-1 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-[10px] font-bold shadow-sm transition flex items-center gap-1 cursor-pointer">
+            📖 Manual
+          </button>
+          <button type="button" onclick="resetInputs()" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-[#1E293B] text-[10px] font-bold transition">
+            🧹 Clear
+          </button>
+          <button type="button" onclick="generateTrackFromInputs()" class="px-3.5 py-1 rounded-lg bg-[#0284C7] hover:bg-[#0369A1] text-white font-extrabold text-[11px] shadow-md active:scale-95 transition flex items-center gap-1 uppercase tracking-wide">
+            <span>🚀 Generate Track</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 2: TRACK METHOD (RAILROAD TRACK VISUAL) -->
+    <section class="bg-[#FFF8E7]/50 border-2 border-[#0D9488]/30 rounded-xl p-2 md:p-3 relative flex-1 flex flex-col justify-between overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+        <div class="bg-[#0284C7] text-white font-extrabold text-[10px] px-2.5 py-0.5 rounded-lg uppercase tracking-wider shadow-sm">
+          2. Track Method (Prefix Conversion Grid)
+        </div>
+        
+        <!-- Track Number Display Toggle -->
+        <div class="flex items-center gap-1 bg-white p-0.5 rounded-lg border border-[#0284C7]/30 text-[10px] shadow-sm">
+          <span class="text-[#1E293B]/70 px-1.5 font-bold text-[10px]">Format:</span>
+          <button type="button" id="btnFormatExpanded" onclick="setNumberFormat('expanded')" class="px-2 py-0.5 rounded font-bold text-[10px] bg-[#0284C7] text-white transition">
+            Expanded (1000)
+          </button>
+          <button type="button" id="btnFormatExponent" onclick="setNumberFormat('exponent')" class="px-2 py-0.5 rounded font-bold text-[10px] text-[#1E293B]/70 hover:text-[#0284C7] transition">
+            Powers of 10 (10³)
+          </button>
+        </div>
+      </div>
+
+      <!-- Railroad Track Outer Container -->
+      <div class="track-container rounded-xl p-1.5 md:p-2 overflow-x-auto border-2 border-[#38BDF8]/30 flex-1 flex items-center justify-center min-h-[80px]">
+        <div id="trackVisual" class="flex items-center justify-start min-w-max py-0.5 px-1">
+          <!-- Dynamically generated tracks via JavaScript -->
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="mt-1 flex flex-wrap items-center justify-between gap-1 text-[10px] text-[#1E293B]/80">
+        <div class="flex items-center gap-1.5 font-semibold">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#E11D48]"></span>
+          <span>Red line indicates <b>Cancelled Units</b>. All factor terms use whole numbers without decimals!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 3: FINAL ANSWER -->
+    <section class="bg-[#FFF8E7] border-2 border-[#0D9488]/30 rounded-xl p-2 md:p-3 relative flex-1 flex flex-col justify-between">
+      <div class="bg-[#0D9488] text-white font-extrabold text-[10px] px-2.5 py-0.5 rounded-br-lg uppercase tracking-wider absolute top-0 left-0">
+        3. Final Answer
+      </div>
+
+      <div class="mt-2.5 flex-1 grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-3 items-center">
+        
+        <!-- Multiplication Equation -->
+        <div class="md:col-span-2 h-full bg-white rounded-xl p-2 border border-[#0D9488]/30 flex flex-col justify-center gap-1 shadow-sm">
+          <span class="text-[10px] text-[#1E293B]/70 font-extrabold uppercase tracking-wider">Track Multiplication Equation:</span>
+          
+          <div class="flex items-center gap-2 text-xs md:text-sm mono overflow-x-auto pb-0.5">
+            <span class="text-[#1E293B] font-bold">Result =</span>
+            
+            <div class="flex flex-col items-center">
+              <!-- Top Numerator Multiplication -->
+              <div id="mathNumerator" class="text-[#0284C7] font-extrabold px-1.5 py-0.5 border-b-2 border-[#1E293B]/20">
+                20 × 1
+              </div>
+              <!-- Bottom Denominator Multiplication -->
+              <div id="mathDenominator" class="text-[#F97316] font-extrabold px-1.5 py-0.5">
+                1 × 1000
+              </div>
+            </div>
+
+            <span class="text-[#1E293B] font-bold">=</span>
+
+            <div class="flex flex-col items-center">
+              <span id="mathRawTop" class="text-[#0284C7] font-mono text-[11px] font-bold">20</span>
+              <span class="w-full h-[1.5px] bg-[#1E293B]/30"></span>
+              <span id="mathRawBot" class="text-[#F97316] font-mono text-[11px] font-bold">1,000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Final Answer Box -->
+        <div class="h-full bg-gradient-to-br from-[#E6FFFA] to-[#FEF08A]/40 border-2 border-[#0D9488] rounded-xl p-2 md:p-2.5 text-center shadow-md flex flex-col items-center justify-center">
+          <span class="text-[10px] text-[#0D9488] font-black uppercase tracking-widest mb-0.5">Final Answer</span>
+          
+          <!-- Primary Answer -->
+          <div id="finalAnswerBox" class="text-lg md:text-xl font-black text-[#1E293B] mono my-0.5">
+            0.02 kN/m²
+          </div>
+
+          <!-- Scientific Notation -->
+          <div id="finalScientificBox" class="text-[10px] text-[#0D9488] mono mt-0.5 font-bold">
+            ( 2 × 10⁻² kN/m² )
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Rasmi dengan Hak Cipta MOHDSAIFULPAHRUDIN -->
+  <footer class="my-1 text-center text-[10.5px] text-[#1E293B]/70 font-semibold">
+    <p>&copy; 2026 Engineering Measurement Toolkit by <strong>MOHDSAIFULPAHRUDIN</strong>. All rights reserved. Proprietary and confidential.</p>
+  </footer>
+
+  <!-- Modal Panduan Pengguna / User Guide Image -->
+  <div id="manualImageModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex flex-col items-center justify-center hidden p-3 md:p-6 select-none" onclick="closeManualImage()">
+    <div class="relative max-w-4xl max-h-[92vh] bg-white p-2 md:p-3 rounded-2xl shadow-2xl overflow-hidden flex flex-col items-center" onclick="event.stopPropagation()">
+      <div class="w-full flex justify-between items-center px-3 py-1.5 bg-slate-100 rounded-t-xl mb-2 text-slate-700 text-xs font-black uppercase tracking-wide">
+        <span class="flex items-center gap-1.5">📖 User Guide</span>
+        <button type="button" onclick="closeManualImage()" class="bg-rose-500 hover:bg-rose-600 text-white px-2.5 py-0.5 rounded-full text-[10px] font-bold transition">Close ✕</button>
+      </div>
+      <img src="UCManual.png" 
+           alt="Manual Guide Image" 
+           class="max-w-full max-h-[80vh] object-contain rounded-xl border-2 border-slate-200 allow-interaction"
+           onerror="this.onerror=null; this.src='https://placehold.co/800x600/FFF8E7/0284C7?text=Unit+Conversion+Simulator+User+Guide';">
+    </div>
+  </div>
+
+  <!-- UI Toast untuk amaran keselamatan -->
+  <div id="securityToast" class="toast-warning" role="alert" aria-live="assertive">
+    <svg viewBox="0 0 24 24">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+    </svg>
+    <span>Content & code are protected by copyright. Action disabled.</span>
+  </div>
+
+  <!-- MODAL POPUP LOG MASUK (USER LOGIN) -->
+  <div id="loginModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 select-none">
+    <div class="w-full max-w-sm bg-white rounded-2xl shadow-2xl p-5 border border-slate-200">
+      
+      <!-- Simple Title -->
+      <div class="text-center mb-3">
+        <h2 class="text-lg font-black text-[#1E293B] uppercase tracking-wide">
+          User Login
+        </h2>
+      </div>
+
+      <!-- Login Form -->
+      <form id="userLoginForm" onsubmit="handleUserLogin(event)" class="space-y-3">
+        
+        <!-- 1. Full Name Input -->
+        <div>
+          <label for="loginFullName" class="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+            Full Name <span class="text-rose-500">*</span>
+          </label>
+          <input type="text" id="loginFullName" required placeholder="Enter full name"
+            class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7] outline-none text-sm font-semibold text-slate-800 transition">
+        </div>
+
+        <!-- 2. Role Dropdown -->
+        <div>
+          <label for="loginRole" class="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+            Role <span class="text-rose-500">*</span>
+          </label>
+          <select id="loginRole" onchange="toggleStudentIdVisibility()" required
+            class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7] outline-none text-sm font-bold text-slate-800 transition bg-white cursor-pointer">
+            <option value="" disabled selected>-- Select Role --</option>
+            <option value="Student">Student</option>
+            <option value="Student PoliPD">Student PoliPD</option>
+            <option value="Lecturer">Lecturer</option>
+          </select>
+        </div>
+
+        <!-- 3. Student ID (Displayed when Student PoliPD is selected) -->
+        <div id="studentIdWrapper" class="hidden">
+          <label for="loginStudentId" class="block text-[11px] font-bold text-[#0D9488] uppercase mb-1">
+            Student ID / Matrix No <span class="text-rose-500">*</span>
+          </label>
+          <input type="text" id="loginStudentId" placeholder="e.g. 06DKM23F1001"
+            class="w-full px-3 py-2 rounded-lg border border-[#0D9488]/50 focus:border-[#0D9488] focus:ring-1 focus:ring-[#0D9488] outline-none text-sm font-bold text-slate-800 transition uppercase">
+        </div>
+
+        <!-- Submit Button -->
+        <div class="pt-1">
+          <button type="submit" id="btnSubmitLogin"
+            class="w-full py-2 px-4 rounded-lg bg-[#0284C7] hover:bg-[#0369A1] text-white font-extrabold text-sm shadow transition flex items-center justify-center gap-2 cursor-pointer">
+            <span id="loginBtnText">Login</span>
+            <svg id="loginSpinner" class="hidden animate-spin h-4 w-4 text-white" viewBox="0 0 24 24" fill="none">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+            </svg>
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* ========================================================================= */
+    /* 1. LOGIK PENUKARAN UNIT (RAILROAD TRACK METHOD)                            */
+    /* ========================================================================= */
+    let numberFormatMode = 'expanded';
+    let trackBlocks = [];
+
+    const ladders = [
+      {
+        units: ['km', 'm', 'cm', 'mm'],
+        factors: [1000, 100, 10]
+      },
+      {
+        units: ['kg', 'g', 'mg'],
+        factors: [1000, 1000]
+      },
+      {
+        units: ['kL', 'L', 'mL'],
+        factors: [1000, 1000]
+      }
+    ];
+
+    const metricPowers = {
+      'Tera': 12, 'Giga': 9, 'Mega': 6, 'kilo': 3, 'hecto': 2, 'deca': 1,
+      'T': 12, 'G': 9, 'M': 6, 'k': 3, 'h': 2, 'da': 1,
+      '': 0,
+      'd': -1, 'c': -2, 'm': -3, 'u': -6, 'μ': -6, 'micro': -6, 'n': -9, 'p': -12
+    };
+
+    const timeUnits = {
+      's': 1, 'sec': 1, 'saat': 1,
+      'min': 60, 'minit': 60,
+      'h': 3600, 'hr': 3600, 'jam': 3600,
+      'd': 86400, 'day': 86400, 'hari': 86400,
+      'y': 31536000, 'year': 31536000, 'tahun': 31536000
+    };
+
+    function openManualImage() {
+      document.getElementById('manualImageModal').classList.remove('hidden');
+    }
+
+    function closeManualImage() {
+      document.getElementById('manualImageModal').classList.add('hidden');
+    }
+
+    function formatPower(pow) {
+      if (!pow || pow == '1') return '';
+      const superscripts = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+      return String(pow).split('').map(c => superscripts[c] || c).join('');
+    }
+
+    function formatIntPower10Val(num) {
+      if (num === 1) return '1';
+      let exp = Math.round(Math.log10(num));
+      if (numberFormatMode === 'exponent' && Math.pow(10, exp) === num) {
+        return `10${formatPower(exp)}`;
+      }
+      return num.toLocaleString('en-US').replace(/,/g, '');
+    }
+
+    /* Pengecam Unit & Imbuhan Tepat (Mencegah salah faham unit asas m / s / g) */
+    function parseUnitPrefix(unitStr) {
+      if (!unitStr) return { prefix: '', base: '' };
+      unitStr = unitStr.trim();
+
+      let lower = unitStr.toLowerCase();
+      if (lower === 'micrometer' || lower === 'micrometers' || lower === 'micron' || lower === 'microns') {
+        return { prefix: 'μ', base: 'm', isTime: false };
+      }
+      
+      if (timeUnits[unitStr.toLowerCase()]) {
+        return { prefix: '', base: unitStr.toLowerCase(), isTime: true };
+      }
+
+      // Senarai unit asas tunggal - jika input sepadan tepat, jangan pisahkan sebagai imbuhan
+      const standardBaseUnits = ['m', 'meter', 'meters', 'g', 'gram', 'grams', 's', 'sec', 'N', 'Pa', 'J', 'W', 'L', 'l', 'Hz', 'B', 'V', 'A', 'mol', 'cd', 'K'];
+      if (standardBaseUnits.includes(unitStr)) {
+        let normalizedBase = ['meter', 'meters'].includes(unitStr) ? 'm' : (['gram', 'grams'].includes(unitStr) ? 'g' : (['liter', 'liters'].includes(unitStr) ? 'L' : unitStr));
+        return { prefix: '', base: normalizedBase, isTime: normalizedBase === 's' || normalizedBase === 'sec' };
+      }
+
+      let prefixes = Object.keys(metricPowers).filter(p => p !== '').sort((a, b) => b.length - a.length);
+
+      for (let p of prefixes) {
+        if (unitStr.startsWith(p)) {
+          let rest = unitStr.slice(p.length);
+          // Baki huruf (rest) MESTILAH unit asas yang sah dan bukan string kosong
+          if (rest !== '' && (['N', 'Pa', 'J', 'W', 'g', 'L', 'l', 'm', 'B', 'Hz', 's', 'V', 'A', 'meter', 'meters', 'gram', 'grams', 'liter', 'liters'].includes(rest))) {
+            let baseUnit = ['meter', 'meters'].includes(rest) ? 'm' : (['gram', 'grams'].includes(rest) ? 'g' : (['liter', 'liters'].includes(rest) ? 'L' : rest));
+            return { prefix: p, base: baseUnit || 'm', isTime: rest === 's' };
+          }
+        }
+      }
+      return { prefix: '', base: unitStr, isTime: false };
+    }
+
+    function generateTrackFromInputs() {
+      try {
+        const numVal = parseFloat(document.getElementById('inputNum').value) || 0;
+        
+        const uTop = document.getElementById('inputUnitTop').value.trim();
+        const pTop = document.getElementById('inputPowerTop').value.trim() || '1';
+        const uBot = document.getElementById('inputUnitBot').value.trim();
+        const pBot = document.getElementById('inputPowerBot').value.trim() || '1';
+
+        const tTop = document.getElementById('targetUnitTop').value.trim();
+        const tPowerTop = document.getElementById('targetPowerTop').value.trim() || '1';
+        const tBot = document.getElementById('targetUnitBot').value.trim();
+        const tPowerBot = document.getElementById('targetPowerBot').value.trim() || '1';
+
+        trackBlocks = [];
+
+        trackBlocks.push({
+          numVal: numVal,
+          topUnit: uTop,
+          topPower: pTop,
+          botUnit: uBot,
+          botPower: pBot,
+          isInitial: true
+        });
+
+        if (uTop && tTop && (uTop !== tTop || pTop !== tPowerTop)) {
+          createOrderedSteps(uTop, pTop, tTop, tPowerTop, 'top');
+        }
+
+        if (uBot && tBot && (uBot !== tBot || pBot !== tPowerBot)) {
+          createOrderedSteps(uBot, pBot, tBot, tPowerBot, 'bot');
+        }
+
+        renderTrack();
+      } catch (err) {
+        console.warn("Track generation handled gracefully:", err);
+      }
+    }
+
+    function createOrderedSteps(fromUnit, fromPow, toUnit, toPow, position) {
+      const pNum = parseInt(fromPow) || 1;
+      const fLow = fromUnit.trim();
+      const tLow = toUnit.trim();
+
+      const parsedFrom = parseUnitPrefix(fromUnit);
+      const parsedTo = parseUnitPrefix(toUnit);
+
+      if (parsedFrom.isTime || parsedTo.isTime) {
+        let fromSec = timeUnits[fromUnit.toLowerCase()] || 1;
+        let toSec = timeUnits[toUnit.toLowerCase()] || 1;
+
+        if (position === 'bot') {
+          if (fromSec <= toSec) {
+            let ratio = Math.round(toSec / fromSec);
+            for (let r = 0; r < pNum; r++) {
+              trackBlocks.push({
+                topVal: formatIntPower10Val(ratio), topUnit: fromUnit, topPower: '1',
+                botVal: '1', botUnit: toUnit, botPower: '1',
+                rawTopNum: ratio, rawBotNum: 1
+              });
+            }
+          } else {
+            let ratio = Math.round(fromSec / toSec);
+            for (let r = 0; r < pNum; r++) {
+              trackBlocks.push({
+                topVal: '1', topUnit: toUnit, topPower: '1',
+                botVal: formatIntPower10Val(ratio), botUnit: fromUnit, botPower: '1',
+                rawTopNum: 1, rawBotNum: ratio
+              });
+            }
+          }
+        } else {
+          if (fromSec >= toSec) {
+            let ratio = Math.round(fromSec / toSec);
+            for (let r = 0; r < pNum; r++) {
+              trackBlocks.push({
+                topVal: formatIntPower10Val(ratio), topUnit: toUnit, topPower: '1',
+                botVal: '1', botUnit: fromUnit, botPower: '1',
+                rawTopNum: ratio, rawBotNum: 1
+              });
+            }
+          } else {
+            let ratio = Math.round(toSec / fromSec);
+            for (let r = 0; r < pNum; r++) {
+              trackBlocks.push({
+                topVal: '1', topUnit: fromUnit, topPower: '1',
+                botVal: formatIntPower10Val(ratio), botUnit: toUnit, botPower: '1',
+                rawTopNum: 1, rawBotNum: ratio
+              });
+            }
+          }
+        }
+        return;
+      }
+
+      let matchedLadder = null;
+      let iFrom = -1;
+      let iTo = -1;
+
+      for (let l of ladders) {
+        let idxF = l.units.indexOf(fLow);
+        let idxT = l.units.indexOf(tLow);
+        if (idxF !== -1 && idxT !== -1) {
+          matchedLadder = l;
+          iFrom = idxF;
+          iTo = idxT;
+          break;
+        }
+      }
+
+      if (matchedLadder) {
+        if (iFrom < iTo) {
+          for (let k = iFrom; k < iTo; k++) {
+            let currU = matchedLadder.units[k];
+            let nextU = matchedLadder.units[k + 1];
+            let baseFact = matchedLadder.factors[k];
+
+            if (position === 'top') {
+              for (let r = 0; r < pNum; r++) {
+                trackBlocks.push({
+                  topVal: formatIntPower10Val(baseFact), topUnit: nextU, topPower: '1',
+                  botVal: '1', botUnit: currU, botPower: '1',
+                  rawTopNum: baseFact, rawBotNum: 1
+                });
+              }
+            } else {
+              for (let r = 0; r < pNum; r++) {
+                trackBlocks.push({
+                  topVal: '1', topUnit: currU, topPower: '1',
+                  botVal: formatIntPower10Val(baseFact), botUnit: nextU, botPower: '1',
+                  rawTopNum: 1, rawBotNum: baseFact
+                });
+              }
+            }
+          }
+        } else if (iFrom > iTo) {
+          for (let k = iFrom; k > iTo; k--) {
+            let currU = matchedLadder.units[k];
+            let prevU = matchedLadder.units[k - 1];
+            let baseFact = matchedLadder.factors[k - 1];
+
+            if (position === 'top') {
+              for (let r = 0; r < pNum; r++) {
+                trackBlocks.push({
+                  topVal: '1', topUnit: prevU, topPower: '1',
+                  botVal: formatIntPower10Val(baseFact), botUnit: currU, botPower: '1',
+                  rawTopNum: 1, rawBotNum: baseFact
+                });
+              }
+            } else {
+              for (let r = 0; r < pNum; r++) {
+                trackBlocks.push({
+                  topVal: formatIntPower10Val(baseFact), topUnit: currU, topPower: '1',
+                  botVal: '1', botUnit: prevU, botPower: '1',
+                  rawTopNum: baseFact, rawBotNum: 1
+                });
+              }
+            }
+          }
+        }
+      } else {
+        let powFrom = metricPowers[parsedFrom.prefix] !== undefined ? metricPowers[parsedFrom.prefix] : 0;
+        let powTo = metricPowers[parsedTo.prefix] !== undefined ? metricPowers[parsedTo.prefix] : 0;
+
+        if (parsedFrom.prefix !== '') {
+          let diff = powFrom;
+          let valNum = Math.pow(10, Math.abs(diff));
+
+          if (diff > 0) {
+            if (position === 'top') {
+              for (let r = 0; r < pNum; r++) {
+                trackBlocks.push({
+                  topVal: formatIntPower10Val(valNum), topUnit: parsedFrom.base, topPower: '1',
+                  botVal: '1', botUnit: fromUnit, botPower: '1',
+                  rawTopNum: valNum, rawBotNum: 1
+                });
+              }
+            } else {
+              for (let r = 0; r < pNum; r++) {
+                trackBlocks.push({
+                  topVal: '1', topUnit: fromUnit, topPower: '1',
+                  botVal: formatIntPower10Val(valNum), botUnit: parsedFrom.base, botPower: '1',
+                  rawTopNum: 1, rawBotNum: valNum
+                });
+              }
+            }
+          } else {
+            if (position === 'top') {
+              for (let r = 0; r < pNum; r++) {
+                trackBlocks.push({
+                  topVal: '1', topUnit: parsedFrom.base, topPower: '1',
+                  botVal: formatIntPower10Val(valNum), botUnit: fromUnit, botPower: '1',
+                  rawTopNum: 1, rawBotNum: valNum
+                });
+              }
+            } else {
+              for (let r = 0; r < pNum; r++) {
+                trackBlocks.push({
+                  topVal: formatIntPower10Val(valNum), topUnit: fromUnit, topPower: '1',
+                  botVal: '1', botUnit: parsedFrom.base, topPower: '1',
+                  rawTopNum: valNum, rawBotNum: 1
+                });
+              }
+            }
+          }
+        }
+
+        if (parsedTo.prefix !== '') {
+          let currentBase = parsedFrom.prefix !== '' ? parsedFrom.base : fromUnit;
+          let diff = powTo;
+          let valNum = Math.pow(10, Math.abs(diff));
+
+          if (diff > 0) {
+            if (position === 'top') {
+              for (let r = 0; r < pNum; r++) {
+                trackBlocks.push({
+                  topVal: '1', topUnit: toUnit, topPower: '1',
+                  botVal: formatIntPower10Val(valNum), botUnit: currentBase, botPower: '1',
+                  rawTopNum: 1, rawBotNum: valNum
+                });
+              }
+            } else {
+              for (let r = 0; r < pNum; r++) {
+                trackBlocks.push({
+                  topVal: formatIntPower10Val(valNum), topUnit: currentBase, topPower: '1',
+                  botVal: '1', botUnit: toUnit, botPower: '1',
+                  rawTopNum: valNum, rawBotNum: 1
+                });
+              }
+            }
+          } else {
+            if (position === 'top') {
+              for (let r = 0; r < pNum; r++) {
+                trackBlocks.push({
+                  topVal: formatIntPower10Val(valNum), topUnit: toUnit, topPower: '1',
+                  botVal: '1', botUnit: currentBase, topPower: '1',
+                  rawTopNum: valNum, rawBotNum: 1
+                });
+              }
+            } else {
+              for (let r = 0; r < pNum; r++) {
+                trackBlocks.push({
+                  topVal: '1', topUnit: currentBase, topPower: '1',
+                  botVal: formatIntPower10Val(valNum), botUnit: toUnit, botPower: '1',
+                  rawTopNum: 1, rawBotNum: valNum
+                });
+              }
+            }
+          }
+        }
+      }
+    }
+
+    function renderTrack() {
+      const container = document.getElementById('trackVisual');
+      container.innerHTML = '';
+
+      if (trackBlocks.length === 0) {
+        container.innerHTML = `<span class="text-[#1E293B]/60 italic font-semibold">Please fill in the question above and click "Generate Track".</span>`;
+        return;
+      }
+
+      let cancellations = calculateCancellations(trackBlocks);
+
+      trackBlocks.forEach((block, index) => {
+        let blockEl = document.createElement('div');
+        blockEl.className = 'flex items-center';
+
+        blockEl.innerHTML = `
+          <div class="flex flex-col items-center justify-center px-3 py-1 min-w-[90px] text-center">
+            
+            <!-- Numerator / Top -->
+            <div class="py-1 text-[#0284C7] font-extrabold text-sm md:text-base flex items-center justify-center gap-1">
+              <span>${block.isInitial ? block.numVal : (block.topVal || '1')}</span>
+              <span class="${cancellations.top[index] ? 'unit-cancel' : ''}">${block.topUnit ? block.topUnit + formatPower(block.topPower) : ''}</span>
+            </div>
+
+            <!-- Fraction Line -->
+            <div class="w-full fraction-line my-0.5"></div>
+
+            <!-- Denominator / Bottom -->
+            <div class="py-1 text-[#F97316] font-extrabold text-sm md:text-base flex items-center justify-center gap-1">
+              <span>${block.isInitial ? '' : (block.botVal || '1')}</span>
+              <span class="${cancellations.bot[index] ? 'unit-cancel' : ''}">${block.botUnit ? block.botUnit + formatPower(block.botPower) : ''}</span>
+            </div>
+
+          </div>
+
+          <!-- Vertical Rail Divider -->
+          ${index < trackBlocks.length - 1 ? `<div class="h-20 track-rail-vertical mx-1 rounded-full"></div>` : ''}
+        `;
+
+        container.appendChild(blockEl);
+      });
+
+      updateCalculation();
+    }
+
+    function calculateCancellations(blocks) {
+      let topCancel = new Array(blocks.length).fill(false);
+      let botCancel = new Array(blocks.length).fill(false);
+
+      blocks.forEach((b1, i) => {
+        let tUnit = b1.topUnit ? b1.topUnit : '';
+        if (!tUnit) return;
+
+        blocks.forEach((b2, j) => {
+          let bUnit = b2.botUnit ? b2.botUnit : '';
+          if (!botCancel[j] && !topCancel[i] && tUnit === bUnit) {
+            topCancel[i] = true;
+            botCancel[j] = true;
+          }
+        });
+      });
+
+      return { top: topCancel, bot: botCancel };
+    }
+
+    function updateCalculation() {
+      if (trackBlocks.length === 0) return;
+
+      let numDisplayList = [];
+      let denDisplayList = [];
+
+      let totalNum = 1;
+      let totalDen = 1;
+
+      trackBlocks.forEach((b) => {
+        let n = b.isInitial ? b.numVal : (b.rawTopNum !== undefined ? b.rawTopNum : parseFloat(b.topVal) || 1);
+        let d = b.isInitial ? 1 : (b.rawBotNum !== undefined ? b.rawBotNum : parseFloat(b.botVal) || 1);
+
+        numDisplayList.push(b.isInitial ? b.numVal : (b.topVal || '1'));
+        denDisplayList.push(b.isInitial ? '1' : (b.botVal || '1'));
+
+        totalNum *= n;
+        totalDen *= d;
+      });
+
+      document.getElementById('mathNumerator').innerText = numDisplayList.join(' × ');
+      document.getElementById('mathDenominator').innerText = denDisplayList.join(' × ');
+
+      document.getElementById('mathRawTop').innerText = totalNum.toLocaleString('en-US', { maximumFractionDigits: 6 });
+      document.getElementById('mathRawBot').innerText = totalDen.toLocaleString('en-US', { maximumFractionDigits: 6 });
+
+      let finalVal = totalNum / totalDen;
+
+      let tTop = document.getElementById('targetUnitTop').value.trim();
+      let tPowTop = document.getElementById('targetPowerTop').value.trim();
+      let tBot = document.getElementById('targetUnitBot').value.trim();
+      let tPowBot = document.getElementById('targetPowerBot').value.trim();
+
+      let targetStr = `${tTop}${formatPower(tPowTop)}${tBot ? '/' + tBot + formatPower(tPowBot) : ''}`;
+
+      let exponentExp = Math.floor(Math.log10(Math.abs(finalVal)));
+      let coeff = finalVal / Math.pow(10, exponentExp);
+      
+      let coeffStr = parseFloat(coeff.toFixed(4)).toString();
+
+      if (Math.abs(finalVal) >= 1000 || Math.abs(finalVal) <= 0.001) {
+        document.getElementById('finalAnswerBox').innerText = `${coeffStr} × 10${formatPower(exponentExp)} ${targetStr}`;
+        document.getElementById('finalScientificBox').innerText = `( ${finalVal.toLocaleString('en-US', { maximumFractionDigits: 10 })} ${targetStr} )`;
+      } else {
+        document.getElementById('finalAnswerBox').innerText = `${parseFloat(finalVal.toFixed(6))} ${targetStr}`;
+        document.getElementById('finalScientificBox').innerText = `( ${coeffStr} × 10${formatPower(exponentExp)} ${targetStr} )`;
+      }
+    }
+
+    function setNumberFormat(fmt) {
+      numberFormatMode = fmt;
+      document.getElementById('btnFormatExpanded').className = fmt === 'expanded' 
+        ? 'px-2 py-0.5 rounded font-bold text-[10px] bg-[#0284C7] text-white transition' 
+        : 'px-2 py-0.5 rounded font-bold text-[10px] text-[#1E293B]/70 hover:text-[#0284C7] transition';
+      
+      document.getElementById('btnFormatExponent').className = fmt === 'exponent' 
+        ? 'px-2 py-0.5 rounded font-bold text-[10px] bg-[#0284C7] text-white transition' 
+        : 'px-2 py-0.5 rounded font-bold text-[10px] text-[#1E293B]/70 hover:text-[#0284C7] transition';
+
+      generateTrackFromInputs();
+    }
+
+    function loadExample(num, uTop, pTop, uBot, pBot, tTop, tPowTop, tBot, tPowBot) {
+      document.getElementById('inputNum').value = num;
+      document.getElementById('inputUnitTop').value = uTop;
+      document.getElementById('inputPowerTop').value = pTop;
+      document.getElementById('inputUnitBot').value = uBot;
+      document.getElementById('inputPowerBot').value = pBot;
+
+      document.getElementById('targetUnitTop').value = tTop;
+      document.getElementById('targetPowerTop').value = tPowTop;
+      document.getElementById('targetUnitBot').value = tBot;
+      document.getElementById('targetPowerBot').value = tPowBot;
+
+      generateTrackFromInputs();
+    }
+
+    function resetInputs() {
+      document.getElementById('inputNum').value = '';
+      document.getElementById('inputUnitTop').value = '';
+      document.getElementById('inputPowerTop').value = '';
+      document.getElementById('inputUnitBot').value = '';
+      document.getElementById('inputPowerBot').value = '';
+
+      document.getElementById('targetUnitTop').value = '';
+      document.getElementById('targetPowerTop').value = '';
+      document.getElementById('targetUnitBot').value = '';
+      document.getElementById('targetPowerBot').value = '';
+
+      trackBlocks = [];
+      renderTrack();
+    }
+
+    window.onload = function() {
+      generateTrackFromInputs();
+      checkUserLoginStatus();
+      initInactivityTimer();
+    };
+
+    /* ========================================================================= */
+    /* GOOGLE SHEETS LOGIN, SESSION & AUTO-LOGOUT INTEGRATION                    */
+    /* ========================================================================= */
+    const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzDyTsnN-RctL0q_BzxXuxBN74obfpW9eBaVjIYLnMWYVTjMpDDl_bWRb8hy6SdIakDGg/exec";
+
+    // Tetapan Auto-Logout: 3 Minit (3 * 60 * 1000 milisaat)
+    const INACTIVITY_LIMIT_MS = 3 * 60 * 1000;
+    let inactivityTimer = null;
+
+    function resetInactivityTimer() {
+      // Hanya aktifkan timer sekiranya pengguna telah log masuk
+      const savedUser = sessionStorage.getItem('unit_sim_user_session');
+      if (!savedUser) {
+        if (inactivityTimer) clearTimeout(inactivityTimer);
+        return;
+      }
+
+      if (inactivityTimer) clearTimeout(inactivityTimer);
+
+      inactivityTimer = setTimeout(() => {
+        // Semak sekali lagi jika pengguna masih dalam sesi
+        if (sessionStorage.getItem('unit_sim_user_session')) {
+          handleUserLogout(false, "Session expired due to 3 minutes of inactivity.");
+        }
+      }, INACTIVITY_LIMIT_MS);
+    }
+
+    function initInactivityTimer() {
+      // Senarai acara aktiviti pengguna
+      const userActivityEvents = ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'click'];
+      userActivityEvents.forEach(evt => {
+        window.addEventListener(evt, resetInactivityTimer, { passive: true });
+      });
+      resetInactivityTimer();
+    }
+
+    function handleUserLogout(isManual = true, customMessage = "You have been logged out.") {
+      // Hentikan pemasa
+      if (inactivityTimer) clearTimeout(inactivityTimer);
+
+      // Buang data sesi tempatan
+      sessionStorage.removeItem('unit_sim_user_session');
+
+      // Sorok lencana profil pengguna
+      const badge = document.getElementById('userProfileBadge');
+      if (badge) {
+        badge.classList.remove('inline-flex');
+        badge.classList.add('hidden');
+      }
+
+      // Kosongkan dan reset borang login
+      const form = document.getElementById('userLoginForm');
+      if (form) form.reset();
+      toggleStudentIdVisibility();
+
+      // Paparkan semula popup modal login
+      document.getElementById('loginModal').classList.remove('hidden');
+
+      // Maklumkan pengguna melalui toast
+      notifySecurityBreach(customMessage);
+    }
+
+    function toggleStudentIdVisibility() {
+      const role = document.getElementById('loginRole').value;
+      const wrapper = document.getElementById('studentIdWrapper');
+      const studentIdInput = document.getElementById('loginStudentId');
+
+      if (role === 'Student PoliPD') {
+        wrapper.classList.remove('hidden');
+        studentIdInput.setAttribute('required', 'required');
+      } else {
+        wrapper.classList.add('hidden');
+        studentIdInput.removeAttribute('required');
+        studentIdInput.value = '';
+      }
+    }
+
+    function checkUserLoginStatus() {
+      const savedUser = sessionStorage.getItem('unit_sim_user_session');
+      if (savedUser) {
+        try {
+          const userData = JSON.parse(savedUser);
+          document.getElementById('loginModal').classList.add('hidden');
+          displayUserProfile(userData.fullName, userData.role);
+          resetInactivityTimer();
+        } catch (e) {
+          document.getElementById('loginModal').classList.remove('hidden');
+        }
+      } else {
+        document.getElementById('loginModal').classList.remove('hidden');
+      }
+    }
+
+    function displayUserProfile(name, role) {
+      const badge = document.getElementById('userProfileBadge');
+      const nameEl = document.getElementById('userProfileName');
+      const roleEl = document.getElementById('userProfileRole');
+
+      if (badge && nameEl && roleEl) {
+        nameEl.textContent = name;
+        roleEl.textContent = role;
+        badge.classList.remove('hidden');
+        badge.classList.add('inline-flex');
+      }
+    }
+
+    async function handleUserLogin(event) {
+      event.preventDefault();
+
+      const fullName = document.getElementById('loginFullName').value.trim();
+      const role = document.getElementById('loginRole').value;
+      const studentId = document.getElementById('loginStudentId').value.trim();
+
+      if (!fullName || !role) {
+        notifySecurityBreach("Please complete all required fields.");
+        return;
+      }
+
+      if (role === 'Student PoliPD' && !studentId) {
+        notifySecurityBreach("Please enter your PoliPD Matrix Number.");
+        return;
+      }
+
+      const btnSubmit = document.getElementById('btnSubmitLogin');
+      const btnText = document.getElementById('loginBtnText');
+      const spinner = document.getElementById('loginSpinner');
+
+      btnSubmit.disabled = true;
+      btnText.textContent = "Saving record...";
+      spinner.classList.remove('hidden');
+
+      const payload = {
+        fullName: fullName,
+        role: role,
+        studentId: role === 'Student PoliPD' ? studentId : '-',
+        device: navigator.userAgent.substring(0, 150)
+      };
+
+      // Simpan dalam sesi tempatan
+      sessionStorage.setItem('unit_sim_user_session', JSON.stringify(payload));
+
+      // Hantar rekod ke Google Sheets menggunakan text/plain (Format standard yang tidak disekat CORS preflight)
+      if (GOOGLE_SHEET_WEB_APP_URL && !GOOGLE_SHEET_WEB_APP_URL.includes("PASTE_YOUR_DEPLOYMENT_ID_HERE")) {
+        try {
+          await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+              'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify(payload)
+          });
+        } catch (err) {
+          console.warn("Google Sheets connection error:", err);
+        }
+      }
+
+      // Selesai: Tutup modal dan paparkan profil pengguna
+      setTimeout(() => {
+        document.getElementById('loginModal').classList.add('hidden');
+        displayUserProfile(fullName, role);
+        resetInactivityTimer();
+        notifySecurityBreach("Welcome, " + fullName + "!");
+        btnSubmit.disabled = false;
+        btnText.textContent = "Login";
+        spinner.classList.add('hidden');
+      }, 500);
+    }
+
+    /* ========================================================================= */
+    /* 2. FRAME-BUSTING: Menghalang embed dalam iframe luar                      */
+    /* ========================================================================= */
+    try {
+      if (window.top !== window.self) {
+        window.top.location = window.self.location;
+      }
+    } catch (e) {
+      console.warn("Iframe embedding detection triggered.");
+    }
+
+    /* ========================================================================= */
+    /* 3. SISTEM NOTIFIKASI KESELAMATAN (Ganti alert bawaan browser)             */
+    /* ========================================================================= */
+    let toastTimeout;
+    function notifySecurityBreach(customMessage) {
+      const toast = document.getElementById('securityToast');
+      if (customMessage) {
+        toast.querySelector('span').textContent = customMessage;
+      }
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
+    /* ========================================================================= */
+    /* 4. SEKAT KLIK KANAN (Context Menu)                                        */
+    /* ========================================================================= */
+    document.addEventListener('contextmenu', function(e) {
+      e.preventDefault();
+      notifySecurityBreach("Right-click is disabled to protect intellectual property.");
+      return false;
+    });
+
+    /* ========================================================================= */
+    /* 5. SEKAT SHORTCUT DEVTOOLS, INSPECT, VIEW-SOURCE, & SAVE                  */
+    /* ========================================================================= */
+    document.addEventListener('keydown', function(e) {
+      // F12 (DevTools)
+      if (e.key === 'F12' || e.keyCode === 123) {
+        e.preventDefault();
+        notifySecurityBreach("Developer tools access is restricted.");
+        return false;
+      }
+
+      // Ctrl+Shift+I (Inspect), Ctrl+Shift+J (Console), Ctrl+Shift+C (Element selector)
+      if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) {
+        e.preventDefault();
+        notifySecurityBreach("Inspect Element is disabled.");
+        return false;
+      }
+
+      // Ctrl+U (View Page Source)
+      if (e.ctrlKey && (e.key === 'u' || e.key === 'U')) {
+        e.preventDefault();
+        notifySecurityBreach("Viewing source code is disabled.");
+        return false;
+      }
+
+      // Ctrl+S (Simpan laman web)
+      if (e.ctrlKey && (e.key === 's' || e.key === 'S')) {
+        e.preventDefault();
+        notifySecurityBreach("Saving this page is disabled.");
+        return false;
+      }
+
+      // Ctrl+C (Menyalin jika berada di luar medan input)
+      if (e.ctrlKey && (e.key === 'c' || e.key === 'C')) {
+        const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+        if (activeTag !== 'input' && activeTag !== 'textarea') {
+          e.preventDefault();
+          notifySecurityBreach("Copying content is disabled.");
+          return false;
+        }
+      }
+    });
+
+    /* ========================================================================= */
+    /* 6. AMARAN KONSOL JIKA SESEORANG MEMBUKA DEVTOOLS                          */
+    /* ========================================================================= */
+    console.clear();
+    console.log(
+      "%cSTOP! HAK CIPTA TERPELIHARA.",
+      "color: #ef4444; font-size: 24px; font-weight: bold; -webkit-text-stroke: 1px black;"
+    );
+    console.log(
+      "%cSebarang penyalinan, pengubahsuaian, atau pengedaran kod ini tanpa kebenaran MOHDSAIFULPAHRUDIN adalah dilarang sama sekali.",
+      "color: #334155; font-size: 13px; font-weight: 600;"
+    );
+  </script>
+</body>
+</html>
