@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Tolok Skru Mikrometer</title>
+    <style>
+        /* --- GAYA CSS --- */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4e8e1; /* Warna latar belakang lembut */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px 0;
+        }
+
+        /* --- MENYEMBUNYIKAN ANAK PANAH TAMBAH/TOLAK PADA INPUT --- */
+        /* Untuk Chrome, Safari, Edge, Opera */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* Untuk Firefox */
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            border: 2px solid #333;
+            width: 900px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        /* Style untuk Butang Home */
+        .btn-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background-color: #2563eb;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: background 0.2s;
+        }
+
+        .btn-home:hover {
+            background-color: #1d4ed8;
+        }
+
+        h1 {
+            text-transform: uppercase;
+            font-size: 24px;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        /* Ruangan untuk Imej */
+        .image-placeholder {
+            width: 100%;
+            height: auto;
+            min-height: 180px;
+            background-color: #f9f9f9;
+            border: 1px dashed #ccc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #888;
+            margin-bottom: 30px;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .image-placeholder img {
+            max-width: 70%;
+            max-height: 200px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Susun atur Grid untuk Data dan Nota */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Kotak Kotak Standard */
+        .content-box {
+            border: 2px solid #333;
+            background-color: #fff;
+        }
+
+        .box-header {
+            font-weight: bold;
+            border-bottom: 2px solid #333;
+            padding: 5px 10px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        /* Baris Input/Output */
+        .row {
+            display: grid;
+            grid-template-columns: 5fr 0.2fr 1.5fr 0.5fr; /* Label, =, Input, Unit */
+            align-items: center;
+            border-bottom: none;
+            padding: 5px 10px;
+        }
+
+        .row:last-child {
+            border-bottom: none;
+        }
+
+        .label-text {
+            font-size: 13px;
+        }
+
+        .label-text strong {
+            display: inline-block;
+            width: 100px;
+        }
+
+        .italic-note {
+            font-style: italic;
+            font-size: 12px;
+            color: #555;
+        }
+
+        .separator {
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Medan Input Kuning */
+        .input-field {
+            width: 100%;
+            border: 1px solid #333;
+            background-color: #ffff00;
+            padding: 4px;
+            font-size: 13px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .unit {
+            font-size: 13px;
+            padding-left: 5px;
+        }
+
+        /* Medan Output (Keputusan) */
+        .output-field {
+            width: 100%;
+            border: 1px solid #333;
+            background-color: #f0f0f0;
+            padding: 4px;
+            font-size: 13px;
+            text-align: center;
+            box-sizing: border-box;
+            font-weight: bold;
+        }
+
+        /* Kotak Nota */
+        .note-box {
+            border: 1px solid #333;
+            padding: 10px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .note-box ol {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .note-box li {
+            margin-bottom: 5px;
+        }
+
+        /* Kotak Keputusan (Lebar Penuh) */
+        .result-box {
+            margin-top: 20px;
+        }
+
+        /* Pengaki petunjuk */
+        .footer-legend {
+            margin-top: 30px;
+            font-style: italic;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+        }
+
+        .color-box {
+            width: 40px;
+            height: 20px;
+            background-color: #ffff00;
+            border: 1px solid #333;
+            margin-left: 10px;
+            border-radius: 2px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- BUTANG KEMBALI KE HOME -->
+    <a href="index.html" class="btn-home">🏠 ← Home</a>
+
+    <h1>Micrometer Screw Gauge</h1>
+
+    <!-- --- Ruangan Imej --- -->
+    <div class="image-placeholder">
+         <img src="micrometer.png" alt="Micrometer Screw Gauge" /> 
+    </div>
+
+    <div class="grid-layout">
+        <!-- --- Kotak Data Input --- -->
+        <div class="content-box data-box">
+            <div class="box-header">Data</div>
+            
+            <div class="row">
+                <span class="label-text">Reading : &nbsp;<strong>Main scale</strong></span>
+                <span class="separator">=</span>
+                <input type="number" id="mainScale" class="input-field" value="0" step="0.1" oninput="calculate()">
+                <span class="unit">mm</span>
+            </div>
+
+            <div class="row">
+                <span class="label-text">Reading : &nbsp;<strong>Circular scale</strong> (position in line)</span>
+                <span class="separator">=</span>
+                <input type="number" id="circularScale" class="input-field" value="0" step="1" oninput="calculate()">
+                <span class="unit"></span>
+            </div>
+
+            <div class="row">
+                <span class="label-text">Value of smallest division main scale</span>
+                <span class="separator">=</span>
+                <input type="number" id="smallestMainDiv" class="input-field" value="0" step="0.01" oninput="calculate()">
+                <span class="unit">mm</span>
+            </div>
+
+            <div class="row">
+                <span class="label-text">No. of small division on circular scale</span>
+                <span class="separator">=</span>
+                <input type="number" id="noCircularDiv" class="input-field" value="0" step="1" oninput="calculate()">
+                <span class="unit"></span>
+            </div>
+
+            <div class="row">
+                <span class="label-text"><strong>Zero error</strong> <span class="italic-note">(if available)</span></span>
+                <span class="separator">=</span>
+                <input type="number" id="zeroError" class="input-field" value="0" step="0.01" oninput="calculate()">
+                <span class="unit">mm</span>
+            </div>
+        </div>
+
+        <!-- --- Kotak Nota --- -->
+        <div class="content-box note-box">
+            <div class="box-header" style="border:none; padding:0 0 5px 0;">Note :</div>
+            <ol>
+                <li>Main Scale - reading on the main scale shows</li>
+                <li>Circular Scale - reading on the circular scale that is in line with the main scale</li>
+                <li>Zero error - zero mark of the vernier scale does not coincide with the zero mark of the main scale</li>
+                <li>Obtained reading = Main Scale + Vernier Scale</li>
+                <li>True reading = Obtained reading - (Zero error)</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- --- Kotak Keputusan (Lebar Penuh) --- -->
+    <div class="content-box result-box">
+        <div class="box-header">Result</div>
+        
+        <div class="row">
+            <span class="label-text">OBTAINED READING</span>
+            <span class="separator">=</span>
+            <input type="text" id="obtainedReading" class="output-field" readonly value="0">
+            <span class="unit">mm</span>
+        </div>
+
+        <div class="row">
+            <span class="label-text">TRUE READING (with zero error)</span>
+            <span class="separator">=</span>
+            <input type="text" id="trueReading" class="output-field" readonly value="0">
+            <span class="unit">mm</span>
+        </div>
+    </div>
+
+    <!-- --- Pengaki --- -->
+    <div class="footer-legend">
+        *Fill data in <div class="color-box"></div>
+    </div>
+
+</div>
+
+<script>
+    /* --- FUNGSI JAVASCRIPT --- */
+    function calculate() {
+        const mainScale = parseFloat(document.getElementById('mainScale').value) || 0;
+        const circularPos = parseFloat(document.getElementById('circularScale').value) || 0;
+        const smallestMainDiv = parseFloat(document.getElementById('smallestMainDiv').value) || 0;
+        const noCircularDiv = parseFloat(document.getElementById('noCircularDiv').value) || 1;
+        const zeroError = parseFloat(document.getElementById('zeroError').value) || 0;
+
+        const leastCount = smallestMainDiv / noCircularDiv;
+        const circularReading = circularPos * leastCount;
+        const obtainedReadingMm = mainScale + circularReading;
+        const trueReadingMm = obtainedReadingMm - zeroError;
+
+        document.getElementById('obtainedReading').value = obtainedReadingMm.toFixed(2);
+        document.getElementById('trueReading').value = trueReadingMm.toFixed(2);
+    }
+
+    window.onload = calculate;
+</script>
+
+</body>
+</html>
