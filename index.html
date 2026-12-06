@@ -14,6 +14,7 @@
       --green-primary: #059669;
       --red-primary: #dc2626;
       --purple-primary: #7c3aed;
+      --amber-primary: #d97706;
     }
 
     * {
@@ -34,78 +35,6 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-    }
-
-    /* Top Mini Navbar */
-    .top-bar {
-      background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
-      padding: 0.65rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-    }
-
-    .top-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: #0f172a;
-    }
-
-    .poli-badge {
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-      padding: 0.25rem 0.6rem;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 800;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .btn-top-blue {
-      background: #2563eb;
-      color: white;
-      border: none;
-      padding: 0.4rem 0.95rem;
-      border-radius: 20px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      transition: background 0.2s;
-    }
-
-    .btn-top-blue:hover { background: #1d4ed8; }
-
-    .btn-top-icon {
-      background: #fee2e2;
-      color: #dc2626;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      cursor: pointer;
-      font-weight: bold;
-      text-decoration: none;
     }
 
     /* Main Container */
@@ -150,20 +79,6 @@
       gap: 0.4rem;
     }
 
-    .class-pill {
-      background: rgba(15, 23, 42, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 0.35rem 0.9rem;
-      border-radius: 30px;
-      font-size: 0.72rem;
-      font-weight: 600;
-    }
-
-    .class-pill span {
-      color: #facc15;
-      font-weight: 800;
-    }
-
     .hero-center {
       text-align: center;
       margin: 1rem 0 1.5rem;
@@ -194,17 +109,6 @@
       font-weight: 800;
       color: #ffffff;
       margin-top: 0.2rem;
-    }
-
-    .sesi-pill {
-      display: inline-block;
-      background: rgba(15, 23, 42, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 0.25rem 1rem;
-      border-radius: 20px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      margin-top: 0.6rem;
     }
 
     .hero-info-box {
@@ -262,7 +166,6 @@
       font-size: 0.75rem;
       font-weight: 700;
       border: none;
-      cursor: pointer;
     }
 
     /* Two Column Portal Grid */
@@ -320,7 +223,77 @@
     .card-purple { border-color: #8b5cf6; }
     .card-purple .module-header { background: linear-gradient(90deg, #6d28d9, #8b5cf6); }
 
-    /* Item Row (Link Anchor) inside Cards */
+    /* Bar Padat (Compact Strip) untuk Template Penulisan Discussion & Conclusion */
+    .compact-template-bar {
+      background: #ffffff;
+      border: 2px solid #f59e0b;
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .compact-template-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .compact-template-title {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #92400e;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .compact-template-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #b45309;
+      background: #fef3c7;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    .compact-btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+
+    .btn-compact-pw {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      border-radius: 10px;
+      padding: 0.45rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: all 0.18s ease;
+    }
+
+    .btn-compact-pw:hover {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      border-color: #d97706;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(217, 119, 6, 0.25);
+    }
+
+    /* Item Row (Link Anchor & Action Button) inside Cards */
     .item-row {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -332,6 +305,9 @@
       transition: all 0.2s ease;
       text-decoration: none;
       color: inherit;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
     }
 
     .item-row:hover {
@@ -407,6 +383,190 @@
       transform: scale(1.08);
     }
 
+    /* ===================================================================
+       MODAL PAPARAN POSTER INFOGRAFIK (BM & BI) + MUAT TURUN
+       =================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-shell {
+      background: #ffffff;
+      width: 100%;
+      max-width: 820px;
+      max-height: 92vh;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+      animation: popIn 0.22s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-toolbar {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .modal-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .modal-title-group h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #facc15;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Suis Tukar Bahasa (BM / BI) */
+    .lang-switcher {
+      display: inline-flex;
+      background: #1e293b;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .lang-btn.active {
+      background: #f59e0b;
+      color: #0f172a;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.4);
+    }
+
+    .btn-download-poster {
+      background: #10b981;
+      color: #ffffff;
+      border: none;
+      padding: 0.48rem 1rem;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-download-poster:hover {
+      background: #059669;
+      transform: translateY(-1px);
+    }
+
+    .btn-download-poster:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .btn-close-modal {
+      background: #ef4444;
+      color: white;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-close-modal:hover {
+      background: #dc2626;
+    }
+
+    /* Kawasan Scroll Poster */
+    .modal-poster-viewport {
+      padding: 1.5rem;
+      overflow-y: auto;
+      background: #e2e8f0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    /* Paparan Gambar Poster Sebenar (BM & BI) */
+    .poster-image-wrapper {
+      width: 100%;
+      max-width: 740px;
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+      border: 2px solid #cbd5e1;
+      text-align: center;
+    }
+
+    .poster-image-wrapper img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .poster-missing-notice {
+      padding: 2.5rem 1.5rem;
+      background: #fffbeb;
+      color: #92400e;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .poster-missing-notice code {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 800;
+      color: #78350f;
+    }
+
     /* Notice Banner Bottom */
     .notice-banner {
       background: linear-gradient(90deg, #f59e0b, #fbbf24);
@@ -467,7 +627,6 @@
 
     .footer-pill span { color: #facc15; }
     .portal-footer p { font-size: 0.72rem; color: #64748b; margin-bottom: 0.25rem; }
-    .portal-footer .copyright { font-weight: 800; color: #1e293b; }
 
     /* Toast Notification untuk Security Warning */
     .security-toast {
@@ -493,6 +652,8 @@
         grid-template-columns: 1fr;
       }
       .hero-center h1 { font-size: 1.75rem; }
+      .modal-poster-viewport { padding: 0.75rem; }
+      .poster-header, .poster-body { padding: 1.15rem; }
     }
   </style>
 </head>
@@ -506,7 +667,7 @@
   <div class="container">
 
     <!-- ===================================================================
-         BAHAGIAN 1: HERO BANNER (BOLEH EDIT NAMA PENSYARAH / SESI DI SINI)
+         BAHAGIAN 1: HERO BANNER
          =================================================================== -->
     <header class="hero-banner">
       <div class="hero-top-row">
@@ -520,31 +681,29 @@
       </div>
 
       <div class="hero-info-box">
-        <p>Klik mana-mana butang bahan di bawah untuk membuka video amali, analisis makmal, bahan ujian, kalkulator & simulator.</p>
-        <!-- EDIT NAMA PENSYARAH DI BAWAH -->
+        <p>Klik mana-mana butang bahan di bawah untuk membuka video amali, analisis makmal, template laporan, bahan ujian, kalkulator & simulator.</p>
         <div class="lecturer">Unit Sains JMSK, PPD • <span>PORTAL PEMBELAJARAN INTERAKTIF</span></div>
       </div>
 
       <div class="hero-bottom-bar">
         <div class="mode-text">
           <h4>Mod: Paparan Interaktif Aktif</h4>
-          <p>Sila pilih modul video, analisis makmal, penilaian, bahan ujian, kalkulator atau simulator digital di bawah.</p>
+          <p>Sila pilih modul video, analisis makmal, template penulisan laporan, bahan ujian, kalkulator atau simulator digital di bawah.</p>
         </div>
         <span class="btn-hero-stat">🛡️ Hak Cipta Terpelihara</span>
       </div>
     </header>
 
     <!-- ===================================================================
-         BAHAGIAN 2: SUSUNAN 2 LAJUR (4 KAD UTAMA SEPERTI DALAM GAMBAR)
+         BAHAGIAN 2: SUSUNAN 2 LAJUR
          =================================================================== -->
     <div class="portal-grid">
 
-      <!-- LAJUR KIRI (KAD BIRU & KAD MERAH) -->
+      <!-- LAJUR KIRI (KAD BIRU, KAD KUNING/AMBER BARU & KAD MERAH) -->
       <div class="column-stack">
 
         <!-- ---------------------------------------------------------------
              KAD 1 (BIRU): PRACTICAL WORK VIDEO (3 BUTTON YOUTUBE)
-             Cara Edit: Tukar href="LINK_YOUTUBE_ANDA" dengan pautan YouTube sebenar.
              --------------------------------------------------------------- -->
         <section class="module-card card-blue">
           <div class="module-header">
@@ -552,7 +711,6 @@
           </div>
           <div class="module-body">
 
-            <!-- Video Button 1 -->
             <a href="https://youtu.be/GjReQxn0Gm8?si=Woyaz5Tqfg3Fw0W4" target="_blank" rel="noopener noreferrer" class="item-row">
               <div class="num-circle bg-blue">1</div>
               <div class="item-icon-box">▶️</div>
@@ -563,7 +721,6 @@
               <span class="btn-arrow bg-blue">&rarr;</span>
             </a>
 
-            <!-- Video Button 2 -->
             <a href="https://youtu.be/FkIvZmpxHfM?si=dBOlrzGM4lfP3zSA" target="_blank" rel="noopener noreferrer" class="item-row">
               <div class="num-circle bg-blue">2</div>
               <div class="item-icon-box">▶️</div>
@@ -574,7 +731,6 @@
               <span class="btn-arrow bg-blue">&rarr;</span>
             </a>
 
-            <!-- Video Button 3 -->
             <a href="https://youtu.be/LjTkbhKA6-E?si=N7hEIW-LY-EOLHPl" target="_blank" rel="noopener noreferrer" class="item-row">
               <div class="num-circle bg-blue">3</div>
               <div class="item-icon-box">▶️</div>
@@ -589,8 +745,31 @@
         </section>
 
         <!-- ---------------------------------------------------------------
-             KAD 2 (MERAH): TEST & FINAL EXAMINATION (2 BUTTON: 1 TEST, 1 FINAL)
-             Cara Edit: Tukar href="..." dengan link Google Drive / HTML / Kuiz anda.
+             BAR PADAT (COMPACT): TEMPLATE PENULISAN DISCUSSION & CONCLUSION
+             3 Butang Kecil Mendatar untuk buka Poster Infografik (BM & BI)
+             --------------------------------------------------------------- -->
+        <section class="compact-template-bar">
+          <div class="compact-template-header">
+            <div class="compact-template-title">
+              <span>📋</span> Template Discussion &amp; Conclusion
+            </div>
+            <span class="compact-template-sub">Poster BM &amp; BI</span>
+          </div>
+          <div class="compact-btn-row">
+            <button type="button" onclick="openPosterModal(1)" class="btn-compact-pw" title="Practical Work 1: Linear Motion">
+              <span>🖼️</span> PW 1
+            </button>
+            <button type="button" onclick="openPosterModal(2)" class="btn-compact-pw" title="Practical Work 2: Archimedes' Principle">
+              <span>🖼️</span> PW 2
+            </button>
+            <button type="button" onclick="openPosterModal(3)" class="btn-compact-pw" title="Practical Work 3: Energy in Thermal System">
+              <span>🖼️</span> PW 3
+            </button>
+          </div>
+        </section>
+
+        <!-- ---------------------------------------------------------------
+             KAD 2 (MERAH): TEST & FINAL EXAMINATION
              --------------------------------------------------------------- -->
         <section class="module-card card-red">
           <div class="module-header">
@@ -598,7 +777,6 @@
           </div>
           <div class="module-body">
 
-            <!-- Button 1: TEST -->
             <a href="test.html" class="item-row">
               <div class="num-circle bg-red">1</div>
               <div class="item-icon-box">✍️</div>
@@ -609,7 +787,6 @@
               <span class="btn-arrow bg-red">&rarr;</span>
             </a>
 
-            <!-- Button 2: FINAL -->
             <a href="https://drive.google.com/drive/folders/1oqAfoPg2-QkOmhtyezjvrE02zj7AnQV3" class="item-row">
               <div class="num-circle bg-red">2</div>
               <div class="item-icon-box">📄</div>
@@ -629,9 +806,7 @@
       <div class="column-stack">
 
         <!-- ---------------------------------------------------------------
-             KAD 3 (HIJAU): LABWORK ANALYSIS (3 BUTTON HTML FILE)
-             Cara Edit: Pastikan nama fail HTML (Lab1.html, Lab2.html, Lab3.html)
-             sepadan dengan fail yang anda muat naik ke folder yang sama.
+             KAD 3 (HIJAU): LABWORK ANALYSIS
              --------------------------------------------------------------- -->
         <section class="module-card card-green">
           <div class="module-header">
@@ -639,38 +814,32 @@
           </div>
           <div class="module-body">
 
-            <!-- Labwork 1 HTML -->
             <a href="PracticalWork1.html" class="item-row">
               <div class="num-circle bg-green">1</div>
               <div class="item-icon-box">📝</div>
               <div class="item-info">
                 <h4>PRACTICAL WORK 1: LINEAR MOTION</h4>
-                <p>Data Analysis Tool: Analisis pita detik </p>
-                <p>(Ticker tape analysis).</p>
+                <p>Data Analysis Tool: Analisis pita detik (Ticker tape analysis).</p>
               </div>
               <span class="btn-arrow bg-green">&rarr;</span>
             </a>
 
-            <!-- Labwork 2 HTML -->
             <a href="PracticalWork2.html" class="item-row">
               <div class="num-circle bg-green">2</div>
               <div class="item-icon-box">📝</div>
               <div class="item-info">
                 <h4>PRACTICAL WORK 2: ARCHIMEDES' PRINCIPLE</h4>
-                <p>Data Analysis Tool: Analisis Daya Keapungan</p> 
-                <p>(Buoyant Force).</p>
+                <p>Data Analysis Tool: Analisis Daya Keapungan (Buoyant Force).</p>
               </div>
               <span class="btn-arrow bg-green">&rarr;</span>
             </a>
 
-            <!-- Labwork 3 HTML -->
             <a href="PracticalWork3.html" class="item-row">
               <div class="num-circle bg-green">3</div>
               <div class="item-icon-box">📝</div>
               <div class="item-info">
                 <h4>PRACTICAL WORK 3: ENERGY IN THERMAL SYSTEM</h4>
-                <p>Data Analysis Tool: Analisis Keseimbangan Haba </p>
-                <p>(Thermal Equilibrium).</p>
+                <p>Data Analysis Tool: Analisis Keseimbangan Haba (Thermal Equilibrium).</p>
               </div>
               <span class="btn-arrow bg-green">&rarr;</span>
             </a>
@@ -679,8 +848,7 @@
         </section>
 
         <!-- ---------------------------------------------------------------
-             KAD 4 (UNGU): DIGITAL NOTES & SIMULATOR (5 BUTTON EDITABLE)
-             Cara Edit: Tukar Tajuk (<h4>), Penerangan (<p>) & Pautan (href="...").
+             KAD 4 (UNGU): DIGITAL NOTES & SIMULATOR
              --------------------------------------------------------------- -->
         <section class="module-card card-purple">
           <div class="module-header">
@@ -688,7 +856,6 @@
           </div>
           <div class="module-body">
 
-            <!-- Simulator / Digital Note 1 -->
             <a href="https://msproject-my.github.io/MEASUREMENT-Tools/" class="item-row">
               <div class="num-circle bg-purple">1</div>
               <div class="item-icon-box">📐</div>
@@ -699,9 +866,8 @@
               <span class="btn-arrow bg-purple">&rarr;</span>
             </a>
 
-            <!-- Simulator / Digital Note 2 (Sedia untuk anda edit tajuk & link HTML) -->
             <a href="https://msproject-my.github.io/unitconv_sim/" class="item-row">
-              <div class="num-circle bg-purple">4</div>
+              <div class="num-circle bg-purple">2</div>
               <div class="item-icon-box">🔄</div>
               <div class="item-info">
                 <h4>UNIT CONVERSION - CALCULATOR</h4>
@@ -710,7 +876,6 @@
               <span class="btn-arrow bg-purple">&rarr;</span>
             </a>
             
-            <!-- Simulator / Digital Note 3 -->
             <a href="https://msproject-my.github.io/LinearMotion/" class="item-row">
               <div class="num-circle bg-purple">3</div>
               <div class="item-icon-box">📈</div>
@@ -721,9 +886,8 @@
               <span class="btn-arrow bg-purple">&rarr;</span>
             </a>
          
-            <!-- Simulator / Digital Note 4 -->
             <a href="https://msproject-my.github.io/force-simulator/" class="item-row">
-              <div class="num-circle bg-purple">5</div>
+              <div class="num-circle bg-purple">4</div>
               <div class="item-icon-box">💡</div>
               <div class="item-info">
                 <h4>FORCE</h4>
@@ -732,9 +896,8 @@
               <span class="btn-arrow bg-purple">&rarr;</span>
             </a>
 
-            <!-- Simulator / Digital Note 5 -->
             <a href="https://msproject-my.github.io/work-energy-power/" class="item-row">
-              <div class="num-circle bg-purple">2</div>
+              <div class="num-circle bg-purple">5</div>
               <div class="item-icon-box">🔩</div>
               <div class="item-info">
                 <h4>WORK, ENERGY & POWER</h4>
@@ -768,15 +931,186 @@
     <p>All right reserved • For Educational Use Only</p>
   </footer>
 
+  <!-- ===================================================================
+       MODAL PAPARAN INFOGRAFIK POSTER (BM / BI + MUAT TURUN PNG)
+       =================================================================== -->
+  <div id="posterModal" class="modal-backdrop" onclick="handleBackdropClick(event)">
+    <div class="modal-shell">
+      
+      <!-- Bar Kawalan Atas Modal -->
+      <div class="modal-toolbar">
+        <div class="modal-title-group">
+          <span>🖼️</span>
+          <h3 id="modalHeaderTitle">INFOGRAFIK TEMPLATE PENULISAN LAPORAN</h3>
+        </div>
+
+        <div class="toolbar-controls">
+          <!-- Suis Bahasa BM & BI -->
+          <div class="lang-switcher" role="group" aria-label="Pilih Bahasa Poster">
+            <button type="button" id="btnLangBM" class="lang-btn active" onclick="switchPosterLang('BM')">🇲🇾 Versi BM</button>
+            <button type="button" id="btnLangBI" class="lang-btn" onclick="switchPosterLang('BI')">🇬🇧 English (BI)</button>
+          </div>
+
+          <!-- Butang Muat Turun Poster -->
+          <button type="button" id="btnDownloadPoster" class="btn-download-poster" onclick="downloadCurrentPoster()">
+            <span>⬇️</span> <span id="downloadBtnText">Muat Turun Poster (BM)</span>
+          </button>
+
+          <!-- Butang Tutup -->
+          <button type="button" class="btn-close-modal" onclick="closePosterModal()" title="Tutup">✕</button>
+        </div>
+      </div>
+
+      <!-- Kawasan Paparan Poster -->
+      <div class="modal-poster-viewport">
+        <div id="posterCaptureArea" class="poster-image-wrapper">
+          <!-- Gambar Poster (BM / BI) akan dipaparkan di sini -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+
   <!-- Pop-up Amaran Keselamatan -->
   <div id="securityToast" class="security-toast">
     <span>🛡️</span> <span id="securityMsg">Tindakan disekat!</span>
   </div>
 
   <!-- ===================================================================
-       SECURITY SCRIPT: ANTI-COPY, ANTI-INSPECT & ANTI-SOURCE VIEW
+       SKRIP PAPARAN GAMBAR POSTER (BM & BI) + MUAT TURUN + KESELAMATAN
+       Pastikan 6 fail gambar poster anda disimpan di dalam folder yang SAMA
+       dengan index.html menggunakan nama tepat seperti di bawah:
+       - Practical Work 1_BM.png   &   Practical Work 1_Eng.png
+       - PracticalWork2_BM.png     &   PracticalWork2_Eng.png
+       - PracticalWork3_BM.png     &   PracticalWork3_Eng.png
        =================================================================== -->
   <script>
+    // Senarai nama fail gambar poster bagi Practical Work 1 - 3 (Versi BM & BI)
+    const posterDatabase = {
+      1: {
+        title: 'PRACTICAL WORK 1: LINEAR MOTION',
+        BM: {
+          imageSrc: 'Practical Work 1_BM.png',
+          downloadName: 'Practical Work 1_BM.png'
+        },
+        BI: {
+          imageSrc: 'Practical Work 1_Eng.png',
+          downloadName: 'Practical Work 1_Eng.png'
+        }
+      },
+      2: {
+        title: "PRACTICAL WORK 2: ARCHIMEDES' PRINCIPLE",
+        BM: {
+          imageSrc: 'PracticalWork2_BM.png',
+          downloadName: 'PracticalWork2_BM.png'
+        },
+        BI: {
+          imageSrc: 'PracticalWork2_Eng.png',
+          downloadName: 'PracticalWork2_Eng.png'
+        }
+      },
+      3: {
+        title: 'PRACTICAL WORK 3: ENERGY IN THERMAL SYSTEM',
+        BM: {
+          imageSrc: 'PracticalWork3_BM.png',
+          downloadName: 'PracticalWork3_BM.png'
+        },
+        BI: {
+          imageSrc: 'PracticalWork3_Eng.png',
+          downloadName: 'PracticalWork3_Eng.png'
+        }
+      }
+    };
+
+    let currentPW = 1;
+    let currentLang = 'BM';
+
+    // Buka Modal Poster
+    function openPosterModal(pwNumber) {
+      currentPW = pwNumber;
+      currentLang = 'BM'; // Lalai dibuka dalam versi BM
+      updateLangButtons();
+      renderPosterContent();
+      document.getElementById('posterModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Tutup Modal Poster
+    function closePosterModal() {
+      document.getElementById('posterModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target.id === 'posterModal') {
+        closePosterModal();
+      }
+    }
+
+    // Tukar Bahasa Poster (BM <-> BI)
+    function switchPosterLang(lang) {
+      currentLang = lang;
+      updateLangButtons();
+      renderPosterContent();
+    }
+
+    function updateLangButtons() {
+      const btnBM = document.getElementById('btnLangBM');
+      const btnBI = document.getElementById('btnLangBI');
+      const dlText = document.getElementById('downloadBtnText');
+
+      if (currentLang === 'BM') {
+        btnBM.classList.add('active');
+        btnBI.classList.remove('active');
+        dlText.textContent = 'Muat Turun Poster (BM)';
+      } else {
+        btnBI.classList.add('active');
+        btnBM.classList.remove('active');
+        dlText.textContent = 'Download Poster (BI)';
+      }
+    }
+
+    // Paparkan Gambar Poster mengikut PW & Bahasa yang dipilih
+    function renderPosterContent() {
+      const pwData = posterDatabase[currentPW];
+      const posterInfo = pwData[currentLang];
+      const captureArea = document.getElementById('posterCaptureArea');
+      const modalTitle = document.getElementById('modalHeaderTitle');
+
+      modalTitle.textContent = `${pwData.title} (${currentLang})`;
+
+      captureArea.innerHTML = `
+        <img 
+          src="${posterInfo.imageSrc}" 
+          alt="${pwData.title} - ${currentLang}"
+          onerror="this.style.display='none'; document.getElementById('missingPosterMsg').style.display='block';"
+        />
+        <div id="missingPosterMsg" class="poster-missing-notice" style="display:none;">
+          <div style="font-size:2rem; margin-bottom:0.5rem;">🖼️</div>
+          <strong>Gambar poster belum ditemui!</strong><br><br>
+          Sila pastikan fail gambar poster anda disimpan di dalam folder yang sama dengan fail HTML ini menggunakan nama:<br>
+          <code>${posterInfo.imageSrc}</code><br><br>
+          <small>(Jika fail anda berformat <b>.jpg</b>, tukar nama di bahagian <code>posterDatabase</code> dalam kod HTML ini.)</small>
+        </div>
+      `;
+    }
+
+    // Fungsi Muat Turun Gambar Poster Asal
+    function downloadCurrentPoster() {
+      const pwData = posterDatabase[currentPW];
+      const posterInfo = pwData[currentLang];
+
+      const link = document.createElement('a');
+      link.href = posterInfo.imageSrc;
+      link.download = posterInfo.downloadName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // ===================================================================
+    // SECURITY SCRIPT: ANTI-COPY, ANTI-INSPECT & ANTI-SOURCE VIEW
+    // ===================================================================
     let toastTimeout;
 
     function showSecurityToast(message) {
@@ -790,23 +1124,23 @@
       }, 2800);
     }
 
-    // Sekat kekunci pintasan (Ctrl+C, Ctrl+U, Ctrl+S, Ctrl+P, F12, Ctrl+Shift+I/J/C)
     document.addEventListener('keydown', function (e) {
-      // F12
+      if (e.key === 'Escape') {
+        closePosterModal();
+      }
+
       if (e.key === 'F12' || e.keyCode === 123) {
         e.preventDefault();
         showSecurityToast('Developer Tools (F12) disekat.');
         return false;
       }
 
-      // Ctrl + Shift + I / J / C (Inspect Element / Console)
       if (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) {
         e.preventDefault();
         showSecurityToast('Akses kod sumber disekat.');
         return false;
       }
 
-      // Ctrl + U (View Source), Ctrl + S (Save Page), Ctrl + C (Copy), Ctrl + P (Print)
       if (e.ctrlKey && ['u', 'U', 's', 'S', 'c', 'C', 'p', 'P', 'a', 'A'].includes(e.key)) {
         e.preventDefault();
         showSecurityToast('Fungsi salin/simpan halaman tidak dibenarkan.');
